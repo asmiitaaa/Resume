@@ -1,0 +1,247 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+/*this is the standard settings for all elements in the page-resets the default settings*/
+/*This is called a css reset*/
+body {
+  background-color: #F9E6E4;
+  color: #6F4E37;
+  font-family: 'EB Garamond', serif;
+  min-height: 100vh;/*page always fills full screen height at a minimum*/
+}
+
+.container{
+  /*for all elements with name container*/
+  max-width:1200px;
+  margin:0 auto;
+  padding:40px 20px;/*40 in the top/bottom 20 in left/right*/
+}
+
+.bento-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-template-rows: auto;
+  gap: 16px;
+  align-items: stretch;
+}
+
+.Hero-card{
+  background-color: #FFD3D6;
+  border-radius: 20px;
+  display:flex;
+  flex-direction: column;/*by default, flexbox arranges by row*/
+  justify-content: center;/*where in the flex-box does the content go-to the bottom*/
+  grid-column: 1;
+  min-height: unset;
+  grid-row:1/3;
+  border:2px solid  #eac1c4;
+
+}
+
+.flowerbox
+{
+  display:flex;
+  justify-content:flex-start;
+  align-items:flex-start;
+}
+
+.greeting {
+  font-size: 3.5rem;
+  font-weight: 500;
+  color: #412b2b;
+  line-height: 1.1;
+  margin-bottom: 12px;
+  margin-left: 12px;
+}
+
+.phrase
+{
+  font-size: 2rem;
+  font-weight:300;
+  color: #412b2b;
+  line-height: 1.1;
+  margin-left: 12px;
+  margin-bottom: 12px;
+
+}
+
+.hero-floral,.flower-2,.cog{
+  font-size: 3rem;
+  opacity: 0.7;
+  margin-bottom: 16px;
+  transform-origin: center;
+  display: inline-block;/*makes the element as big as its contents*/
+  /*HOWEVER, FLEXBOX OVERRIDES THIS AND MAKES THE CHILDREN STRETCH TO FILL PARENTS, WHICH IS WHY WE USED THE ALIGN-SELF*/
+  animation: flourish 8s linear infinite;
+  align-self: flex-start;
+
+}
+
+.about-card {
+  background-color: #fff8f7;
+  border: 1px solid #FFD3D6;
+  border-radius: 20px;
+  padding: 32px;
+  grid-column: 2 / 4;
+  grid-row: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  border:2px solid  #eee7e6;
+}
+
+.card-label {
+  font-size:1.5rem;
+  color: #b07070;
+  letter-spacing: 0.08em;
+  font-family: 'EB Garamond', serif;
+  margin-bottom: 12px;
+}
+
+.about-text {
+  font-size: 20px;
+  color: #3a2a2a;
+  line-height: 1.7;
+  flex-grow: 1;
+  margin-bottom: 20px;
+}
+
+.about-btn {
+  background-color: #2a1a1a;
+  color: #F9DCC0;
+  border: none;
+  border-radius: 10px;
+  padding: 10px 20px;
+  font-size: 13px;
+  font-family: 'Courier New', monospace;
+  cursor: pointer;
+  width: fit-content;
+  animation: vibrate 1s linear infinite;
+}
+
+.cv-card {
+  background-color: #f7dedb;
+  border-radius: 20px;
+  padding: 32px;
+  grid-column: 4;
+  grid-row: 2;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  border:2px solid #dac3c1;
+
+}
+
+.cv-big {
+  font-size: 2rem;
+  font-weight: 400;
+  color:  #412b2b;
+  line-height: 1;
+  margin-top: 8px;
+}
+
+.cv-btn {
+  background-color: #815151;
+  color: #F9DCC0;
+  border: none;
+  border-radius: 10px;
+  padding: 10px 20px;
+  font-size: 13px;
+  font-family: 'Courier New', monospace;
+  cursor: pointer;
+  width: fit-content;
+}
+
+/*SKILLS CSS*/
+.skills-card {
+  background-color: #fff8f7;
+  border: 1px solid #FFD3D6;
+  border-radius: 20px;
+  padding: 32px;
+  grid-column: 2;
+  grid-row: 2;
+}
+
+.skills-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.skill-pill {
+  border: 1px solid #FFB0B5;
+  color: #7a3a3a;
+  border-radius: 20px;
+  padding: 5px 14px;
+  font-size: 12px;
+  font-family: 'Courier New', monospace;
+  background-color: #fff0f1;
+}
+
+/*PROJECTS CSS*/
+.projects-card {
+
+  grid-column: 3/4;
+  grid-row: 1;
+  background-color: #FFD3D6;
+  border-radius: 20px;
+  padding: 32px;
+
+}
+
+.projects-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: 12px;
+}
+
+.project-item {
+  background-color: rgba(255, 255, 255, 0.5);
+  border-radius: 12px;
+  padding: 14px;
+}
+
+.project-name {
+  font-size: 1rem;
+  font-weight: 500;
+  color: #2a1a1a;
+  margin-bottom: 4px;
+}
+
+.project-desc {
+  font-size: 0.85rem;
+  color: #5a3a3a;
+  margin-bottom: 6px;
+  line-height: 1.5;
+}
+
+.project-stack {
+  font-size: 0.75rem;
+  color: #8a5a5a;
+  font-family: 'Courier New', monospace;
+}
+/*ANIMATIONS*/
+@keyframes flourish {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes vibrate {
+  0%   { transform:  translateY(0); }
+  20%  { transform: translateY(-3px); }
+  40%  { transform:  translateY(3px); }
+  60%  { transform:  translateY(3px); }
+  80%  { transform:  translateY(-3px); }
+  100% { transform:  translateY(0); }
+}
+
+
+/* everything inside the body tag uses these color scehemes 
